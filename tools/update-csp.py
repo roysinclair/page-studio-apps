@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Recomputes the Content-Security-Policy script hashes in page-aura.html (and page-orbit.html).
+"""Recomputes the Content-Security-Policy script hashes in page-aura.html, page-orbit.html and page-sweep.html.
 
 The pages only run inline scripts whose SHA-256 hash is listed in their CSP.
 Run this after editing any inline <script>:
 
-    python3 tools/update-csp.py              # both pages
+    python3 tools/update-csp.py              # all three pages
     python3 tools/update-csp.py page-orbit.html
 """
 import base64, hashlib, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The only files this script may rewrite. Anything else is refused.
-PAGES = ("page-aura.html", "page-orbit.html")
+PAGES = ("page-aura.html", "page-orbit.html", "page-sweep.html")
 
 
 def safe_page(page):
@@ -52,7 +52,7 @@ def update(page):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or ["page-aura.html", "page-orbit.html"]
+    names = sys.argv[1:] or list(PAGES)
     for n in names:
         p = safe_page(n)
         if p.exists():
