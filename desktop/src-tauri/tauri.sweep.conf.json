@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Page Sweep",
+  "mainBinaryName": "page-sweep",
+  "identifier": "io.github.roysinclair.pagesweep",
+  "build": {
+    "frontendDist": "../dist-sweep",
+    "beforeDevCommand": "node scripts/prepare.mjs sweep",
+    "beforeBuildCommand": "node scripts/prepare.mjs sweep"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Page Sweep",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 420,
+        "minHeight": 520,
+        "url": "index.html"
+      }
+    ]
+  },
+  "bundle": {
+    "shortDescription": "Clear out old Claude session data without restarting your Mac",
+    "longDescription": "Page Sweep finds the job scratch folders, session temp folders, scratchpads, background-task output and old transcripts that Claude Code leaves behind, tells you what each one is, what you could lose and how risky deleting it is, and clears the ones you choose by date. It only reads local files and deletes only what you confirm. Not affiliated with Anthropic.",
+    "icon": [
+      "icons-sweep/32x32.png",
+      "icons-sweep/128x128.png",
+      "icons-sweep/128x128@2x.png",
+      "icons-sweep/icon.icns",
+      "icons-sweep/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": []
+    }
+  }
+}

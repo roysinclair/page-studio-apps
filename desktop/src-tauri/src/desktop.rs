@@ -14,10 +14,17 @@ pub fn summon(app: &AppHandle) {
     }
 }
 
-/// The same Rust core builds two apps: Page Aura (chat) and Page Orbit (managed agents).
-/// They differ only by bundle identifier, so each gets its own data folder and shortcut.
+/// The same Rust core builds three apps: Page Aura (chat), Page Orbit (managed agents) and
+/// Page Sweep (clears old Claude session data). They differ only by bundle identifier, so each
+/// gets its own data folder and shortcut.
 pub fn is_orbit(app: &AppHandle) -> bool {
     app.config().identifier.ends_with(".pageorbit")
+}
+
+/// Page Sweep has no global shortcut (it is a tool you open on purpose), so it never takes
+/// Page Aura's one.
+pub fn is_sweep(app: &AppHandle) -> bool {
+    app.config().identifier == crate::sweep::SWEEP_ID
 }
 
 pub fn shortcut(app: &AppHandle) -> &'static str {
@@ -26,6 +33,9 @@ pub fn shortcut(app: &AppHandle) -> &'static str {
 
 #[tauri::command]
 pub fn shortcut_label(app: AppHandle) -> &'static str {
+    if is_sweep(&app) {
+        return "";
+    }
     match (is_orbit(&app), cfg!(target_os = "macos")) {
         (true, true) => "⌘⇧O",
         (true, false) => "Ctrl+Shift+O",
@@ -67,8 +77,8 @@ pub struct UpdateInfo {
 pub async fn update_check(app: AppHandle, pending: State<'_, PendingUpdate>) -> Result<UpdateInfo, String> {
     use tauri_plugin_updater::UpdaterExt;
     let current = app.package_info().version.to_string();
-    // Page Orbit is a preview: it has no updater feed of its own yet.
-    if !updater_enabled() || is_orbit(&app) {
+    // Page Orbit and Page Sweep are previews: they have no updater feed of their own yet.
+    if !updater_enabled() || is_orbit(&app) || is_sweep(&app) {
         return Ok(UpdateInfo { enabled: false, current, available: None, notes: None });
     }
     let url = UPDATE_URL.parse().map_err(|e: url::ParseError| e.to_string())?;

@@ -2,15 +2,17 @@
   <img src="docs/logo.svg" width="80" height="80" alt="Page Aura logo">
   &nbsp;&nbsp;
   <img src="docs/orbit/logo.svg" width="80" height="80" alt="Page Orbit logo">
+  &nbsp;&nbsp;
+  <img src="docs/sweep/logo.svg" width="80" height="80" alt="Page Sweep logo">
 </p>
 
-<h1 align="center">Page Aura &amp; Page Orbit</h1>
+<h1 align="center">Page Aura, Page Orbit &amp; Page Sweep</h1>
 
 <p align="center"><i>Page Studio products</i> · with <a href="https://github.com/roysinclair/page"><b>Page Relay</b></a></p>
 
 <p align="center">
-  <strong>Two free apps for Anthropic’s models, on your own API key.</strong><br>
-  <b>Page Aura</b> is for chat. <b>Page Orbit</b> is for building, running and fixing agents.<br>
+  <strong>Free apps for Anthropic’s models, on your own API key, and for the mess they leave behind.</strong><br>
+  <b>Page Aura</b> is for chat. <b>Page Orbit</b> is for building, running and fixing agents. <b>Page Sweep</b> clears out old Claude session data without a restart.<br>
   No subscription · no server in the middle · built security-first · Windows, macOS and Linux
 </p>
 
@@ -18,6 +20,7 @@
   <a href="https://roysinclair.github.io/page-studio-apps/"><strong>Product page</strong></a> ·
   <a href="https://roysinclair.github.io/page-studio-apps/page-aura.html"><strong>Open Page Aura</strong></a> ·
   <a href="https://roysinclair.github.io/page-studio-apps/page-orbit.html?demo"><strong>Explore the Page Orbit demo</strong></a> ·
+  <a href="https://roysinclair.github.io/page-studio-apps/page-sweep.html?demo"><strong>Explore the Page Sweep demo</strong></a> ·
   <a href="https://github.com/roysinclair/page-studio-apps/releases/latest"><strong>Download</strong></a>
 </p>
 
@@ -36,12 +39,14 @@
 
 <table>
   <tr>
-    <th width="50%"><img src="docs/logo.svg" width="44" height="44" alt=""><br>Page Aura · <i>chat</i></th>
-    <th width="50%"><img src="docs/orbit/logo.svg" width="44" height="44" alt=""><br>Page Orbit · <i>agents</i></th>
+    <th width="34%"><img src="docs/logo.svg" width="44" height="44" alt=""><br>Page Aura · <i>chat</i></th>
+    <th width="33%"><img src="docs/orbit/logo.svg" width="44" height="44" alt=""><br>Page Orbit · <i>agents</i></th>
+    <th width="33%"><img src="docs/sweep/logo.svg" width="44" height="44" alt=""><br>Page Sweep · <i>clean-up</i></th>
   </tr>
   <tr>
     <td valign="top"><b>Talk to Anthropic’s models the way you want.</b> A beautiful chat app that puts your monthly API credit to work, with the context you already have.</td>
     <td valign="top"><b>Build, run and fix AI agents.</b> A control room for Anthropic’s Managed Agents: agents that work in their own cloud sandbox, on their own or on a schedule.</td>
+    <td valign="top"><b>Get your disk back without restarting.</b> A Mac that stays on for weeks with many Claude agents running piles up scratch folders, temp files and old transcripts. Page Sweep clears them by date and tells you what you would lose first.</td>
   </tr>
   <tr>
     <td valign="top">
@@ -60,14 +65,24 @@
       • Schedules, credentials, memory, skills and teams of agents<br>
       • Safe defaults: it asks before running commands or changing files
     </td>
+    <td valign="top">
+      • Every item says what it is, what you’d lose and what it could affect<br>
+      • Severity: In use, High, Medium or Low, from what is running and when it was last written<br>
+      • Choose by date: oldest days of uptime, older than N days, newest N days, or From and To<br>
+      • Optional <b>Ask Claude</b>: it reads only names, sizes and dates, and you see exactly what is sent<br>
+      • Deletion is permanent, double-checked item by item, and logged<br>
+      • Never touches your settings, skills, plugins or memory
+    </td>
   </tr>
   <tr>
     <td><img src="docs/hero.png" alt="Page Aura with three chats side by side: a web search answer with sources, a chart made from a spreadsheet, and an economy research answer"></td>
     <td><img src="docs/orbit/session.png" alt="Page Orbit: a live agent session with tool approvals, and a timeline of every event with timing and cost"></td>
+    <td><img src="docs/sweep/overview.png" alt="Page Sweep: the disk gauge, how long the Mac has been up, the date range with presets, and old Claude session data grouped by where it came from, each with a severity"></td>
   </tr>
   <tr>
     <td valign="top"><b>Runs</b> as one HTML file in your browser, or as a desktop app.<br><b>Uses</b> Anthropic’s Messages API.</td>
     <td valign="top"><b>Runs</b> as a desktop app (try the demo in your browser first).<br><b>Uses</b> Anthropic’s Managed Agents API.</td>
+    <td valign="top"><b>Runs</b> as a desktop app for macOS and Linux (try the demo in your browser first).<br><b>Uses</b> your own files, and the Messages API only for the optional Ask Claude.</td>
   </tr>
   <tr>
     <td valign="top">
@@ -77,6 +92,10 @@
     <td valign="top">
       <a href="https://roysinclair.github.io/page-studio-apps/page-orbit.html?demo"><b>▶ Explore the Page Orbit demo</b></a><br>
       <a href="docs/orbit/README.md"><b>📖 Page Orbit guide</b></a>: agents, sessions, Diagnose, schedules, vaults, memory, skills
+    </td>
+    <td valign="top">
+      <a href="https://roysinclair.github.io/page-studio-apps/page-sweep.html?demo"><b>▶ Explore the Page Sweep demo</b></a><br>
+      <a href="docs/sweep/README.md"><b>📖 Page Sweep guide</b></a>: what it cleans, severity, choosing by date, safety
     </td>
   </tr>
 </table>
@@ -90,6 +109,7 @@ Page Studio is a family of apps that work on their own and better together:
 | **[Page Studio for Mac](https://github.com/roysinclair/page)** ([website](https://roysinclair.github.io/page/)) | A Mac menu-bar app (with a Linux preview) in two halves. **Page Power** keeps your computer awake while Claude Code, Codex and local models work and pauses them at your battery cutoff. **Page Relay** pages your phone through your own relay when a decision is yours, with the **Page Relay for iPhone** and **Page Relay for Android** apps. |
 | **Page Aura** | Chat over the API on your own credits, with context, web search and tools (this repository). |
 | **Page Orbit** | Manage and control Managed Agents over the API, with diagnostics (this repository). |
+| **Page Sweep** | Clear out the old Claude session data a long-running Mac collects (scratch folders, temp files, transcripts) by date, with what you'd lose spelled out first (this repository). |
 
 **Linked to Page Relay** (on a Mac or a Linux machine running Page Studio; off until you switch it on in each app's *Settings ▸ Page Relay on this computer*):
 
@@ -102,8 +122,11 @@ Either app only ever talks to Page Studio on the same computer, over a private l
 
 - **Page Aura** if you want a conversation: ask, write, research and analyse, with the model replying turn by turn.
 - **Page Orbit** if you want to hand work to an agent: it runs tools in its own sandbox, now or on a schedule, and asks you before risky steps.
+- **Page Sweep** if your Mac is slow to free its disk because Claude Code has been running for days: it finds the leftovers, explains each one and deletes only what you choose.
 
-Many people use both. On the desktop they share one key in your system keychain, so you add it once.
+Many people use Aura and Orbit together. On the desktop they share one key in your system keychain, so you add it once. Page Sweep needs no key at all; it only uses that same key if you press its optional **Ask Claude** button.
+
+> **Why is Page Sweep desktop-only?** It reads and deletes files on your computer, which a web page is not allowed to do. In a browser, `page-sweep.html?demo` shows how it works with made-up data and touches nothing.
 
 > **Why is Page Orbit desktop-only?** Anthropic lets web pages call its chat API directly, but not its Managed Agents API. The desktop app sends requests from the app itself, so it isn't affected. In a browser, `page-orbit.html` runs as a demo with a sample workspace, so you can see everything it does before installing it.
 
@@ -111,7 +134,7 @@ Many people use both. On the desktop they share one key in your system keychain,
 
 ## Get the apps
 
-Both apps are free and community-built, so the installers **aren't code-signed**: signing costs money every year, and nobody is making money here. You have two easy options.
+All three apps are free and community-built, so the installers **aren't code-signed**: signing costs money every year, and nobody is making money here. You have two easy options.
 
 ### Option A: build them yourself (free, and no warnings)
 
@@ -139,7 +162,7 @@ cd page-studio-apps/desktop
 npm ci
 ```
 
-Then build Page Aura, Page Orbit, or both:
+Then build Page Aura, Page Orbit, Page Sweep, or any of them:
 
 ```bash
 npx tauri build
@@ -149,16 +172,20 @@ npx tauri build
 npm run build:orbit
 ```
 
+```bash
+npm run build:sweep
+```
+
 **3. Install what it made.** Everything ends up in `desktop/src-tauri/target/release/bundle/`:
 - **Windows:** `msi/` or `nsis/`. Double-click the installer.
-- **macOS:** `macos/Page Aura.app` or `macos/Page Orbit.app`. Drag it to Applications (or use the `.dmg` in `dmg/`).
+- **macOS:** `macos/Page Aura.app`, `macos/Page Orbit.app` or `macos/Page Sweep.app`. Drag it to Applications (or use the `.dmg` in `dmg/`).
 - **Linux:** `deb/`, `rpm/` or `appimage/`.
 
 To update later: `git pull`, then `npm ci` and build again.
 
 ### Option B: download a ready-made build (and click past the warning once)
 
-Download the installer for your system from the [latest release](https://github.com/roysinclair/page-studio-apps/releases/latest). Page Aura files start with `Page.Aura`, Page Orbit files with `Page.Orbit`:
+Download the installer for your system from the [latest release](https://github.com/roysinclair/page-studio-apps/releases/latest). Page Aura files start with `Page.Aura`, Page Orbit files with `Page.Orbit`, Page Sweep files with `Page.Sweep`:
 - **Windows:** `.msi` or `-setup.exe`
 - **macOS:** `.dmg` (one universal build for Apple silicon and Intel)
 - **Linux:** `.deb`, `.rpm` or `.AppImage`
@@ -166,7 +193,7 @@ Download the installer for your system from the [latest release](https://github.
 **Check the download first (recommended).** Each release has `SHA256SUMS` files. Compare them with your file's fingerprint: `shasum -a 256 <file>` on macOS/Linux, or `Get-FileHash <file> -Algorithm SHA256` in Windows PowerShell. If they match, the file is exactly what GitHub built from this repository's code. On macOS or Linux you can check every download at once from the folder they're in: `shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt`.
 
 **Then open it. You'll see a warning once:**
-- **macOS:** open the `.dmg` and drag the app to Applications. Double-click it; macOS says it can't verify the developer, so click **Done**. Then open **System Settings → Privacy & Security**, scroll to the message about the app, click **Open Anyway**, and confirm. *Prefer Terminal?* `xattr -dr com.apple.quarantine "/Applications/Page Orbit.app"` (or `Page Aura.app`).
+- **macOS:** open the `.dmg` and drag the app to Applications. Double-click it; macOS says it can't verify the developer, so click **Done**. Then open **System Settings → Privacy & Security**, scroll to the message about the app, click **Open Anyway**, and confirm. *Prefer Terminal?* `xattr -dr com.apple.quarantine "/Applications/Page Orbit.app"` (or `Page Aura.app` or `Page Sweep.app`).
 - **Windows:** on the blue **"Windows protected your PC"** screen, click **More info → Run anyway**.
 - **Linux:** no warning. `sudo apt install ./Page*.deb`, or `chmod +x Page*.AppImage` and run it.
 
@@ -176,18 +203,20 @@ Download the installer for your system from the [latest release](https://github.
 
 - **Page Aura** runs as a single file: open [page-aura.html](https://roysinclair.github.io/page-studio-apps/page-aura.html), or download it from the release and open it from your computer.
 - **Page Orbit** has a [browser demo](https://roysinclair.github.io/page-studio-apps/page-orbit.html?demo) with sample data.
+- **Page Sweep** has a [browser demo](https://roysinclair.github.io/page-studio-apps/page-sweep.html?demo) with made-up folders. Nothing in it touches your computer.
 
 ---
 
 ## Security, in one place
 
-Both apps follow the same rules. Each guide has the details ([Page Aura](docs/aura/README.md#security), [Page Orbit](docs/orbit/README.md#security)).
+The apps follow the same rules. Each guide has the details ([Page Aura](docs/aura/README.md#security), [Page Orbit](docs/orbit/README.md#security), [Page Sweep](docs/sweep/README.md#safety)).
 
-- **Your key stays yours.** In the desktop apps it lives in the system keychain (macOS Keychain, Windows Credential Manager, Linux Secret Service). The app's Rust core adds it to each request, so the interface never sees it. The two apps share that one entry. In the Page Aura file it stays in your browser, optionally encrypted with a passphrase (AES-256).
+- **Your key stays yours.** In the desktop apps it lives in the system keychain (macOS Keychain, Windows Credential Manager, Linux Secret Service). The app's Rust core adds it to each request, so the interface never sees it. The apps share that one entry (Page Sweep only uses it for its optional Ask Claude). In the Page Aura file it stays in your browser, optionally encrypted with a passphrase (AES-256).
 - **Only Anthropic.** A strict Content Security Policy, plus the desktop core's own check, means the apps can only talk to `api.anthropic.com`.
 - **Nothing fetched at runtime.** The Anthropic SDK and every library are embedded and checked against their published fingerprints. Each script's hash is pinned.
 - **Asks before acting.** Page Aura asks before reading files or using apps on your computer. Page Orbit's agents ask before running commands or changing files, and archiving or deleting anything needs you to type its name.
 - **Secrets are write-only.** Page Orbit's vault secrets are sent once and never stored or shown.
+- **Page Sweep deletes only what you confirm, only inside Claude's own folders.** Deletion is permanent, so the confirmation names every High and Medium item, and each item is checked again (not in use, not changed, not a link out of the allowed folders) just before it goes. It carries its own fonts and loads nothing from the network; the only address it can reach is `api.anthropic.com`, for the optional Ask Claude, which sends names, sizes and dates and never file contents.
 
 ---
 
@@ -197,15 +226,16 @@ Both apps follow the same rules. Each guide has the details ([Page Aura](docs/au
 |---|---|
 | `page-aura.html` | Page Aura: the whole app in one file (also the desktop app's interface) |
 | `page-orbit.html` | Page Orbit's interface, built from `orbit/src/` by `tools/build-orbit.py` |
+| `page-sweep.html` | Page Sweep's interface, built from `sweep/src/` by `tools/build-sweep.py` |
 | `index.html` | The [product page](https://roysinclair.github.io/page-studio-apps/) |
-| `desktop/` | One Tauri 2 desktop shell and Rust core that builds both apps (`tauri.conf.json` and `tauri.orbit.conf.json`). `pagelink.rs` is the link to Page Relay (through Page Studio) |
-| `tools/` | Embedding and checking the SDK and libraries, building Page Orbit, updating the security policy hashes |
-| `docs/aura/`, `docs/orbit/` | Each product's guide. Page Orbit's design notes are in `docs/orbit/design.md` |
-| `.github/workflows/desktop.yml` | Builds and publishes both apps for every platform |
+| `desktop/` | One Tauri 2 desktop shell and Rust core that builds all three apps (`tauri.conf.json`, `tauri.orbit.conf.json` and `tauri.sweep.conf.json`). `pagelink.rs` is the link to Page Relay (through Page Studio); `sweep.rs` is Page Sweep's scanner and deleter |
+| `tools/` | Embedding and checking the SDK and libraries, building Page Orbit and Page Sweep, updating the security policy hashes |
+| `docs/aura/`, `docs/orbit/`, `docs/sweep/` | Each product's guide. Design notes are in `docs/orbit/design.md` and `docs/sweep/design.md` |
+| `.github/workflows/desktop.yml` | Builds and publishes all three apps for every platform |
 
 ## Releases
 
-Open **Actions → Desktop app → Run workflow**, type a version such as `v0.3.0`, and run it. GitHub builds Page Aura and Page Orbit for Windows, macOS and Linux on its own machines. It then creates a release with `page-aura.html`, `page-orbit.html`, every installer and SHA256 checksums. The release is published only if every build succeeds. Its notes come from `docs/releases/<version>.md`. Leave the version empty for a test build without a release. Page Aura's automatic in-app updates can be switched on with a free signing key: see [docs/updates.md](docs/updates.md).
+Open **Actions → Desktop app → Run workflow**, type a version such as `v0.3.0`, and run it. GitHub builds Page Aura, Page Orbit and Page Sweep for Windows, macOS and Linux on its own machines. It then creates a release with `page-aura.html`, `page-orbit.html`, `page-sweep.html`, every installer and SHA256 checksums. The release is published only if every build succeeds. Its notes come from `docs/releases/<version>.md`. Leave the version empty for a test build without a release. Page Aura's automatic in-app updates can be switched on with a free signing key: see [docs/updates.md](docs/updates.md).
 
 ## Ideas and contributions
 
@@ -213,13 +243,14 @@ Being considered next:
 
 - **Page Aura:** an encrypted sync folder; signing in to connected apps with OAuth; voice.
 - **Page Orbit:** test sets (run an agent version against saved prompts and compare); webhooks.
+- **Page Sweep:** Windows support; other things Claude Code leaves behind, such as old build folders.
 
 Suggestions, bug reports and pull requests are welcome. Please open an issue.
 
 ## Disclaimer
 
-Page Aura, Page Orbit and Page Studio (with Page Power and Page Relay) are independent projects. They are **not affiliated with, endorsed by, or sponsored by Anthropic**. *Claude*, *Claude Code*, *Claude Desktop* and the model names (Opus, Sonnet, Haiku, Fable, Mythos) are trademarks of Anthropic, PBC, used here only to describe what the apps work with. You are responsible for your API usage and costs, and for following [Anthropic's usage policies](https://www.anthropic.com/legal/aup). Prices, limits and model availability reflect Anthropic's published information at the time of writing.
+Page Aura, Page Orbit, Page Sweep and Page Studio (with Page Power and Page Relay) are independent projects. They are **not affiliated with, endorsed by, or sponsored by Anthropic**. *Claude*, *Claude Code*, *Claude Desktop* and the model names (Opus, Sonnet, Haiku, Fable, Mythos) are trademarks of Anthropic, PBC, used here only to describe what the apps work with. You are responsible for your API usage and costs, and for following [Anthropic's usage policies](https://www.anthropic.com/legal/aup). Prices, limits and model availability reflect Anthropic's published information at the time of writing.
 
 ## License
 
-**Page Studio License.** See [`LICENSE`](LICENSE) for the full text. In short: use both apps anywhere, including at work and for commercial projects; share them unmodified, and send changes back as contributions. What you can't do is modify and redistribute them, sell them, or sell hosting or support for them.
+**Page Studio License.** See [`LICENSE`](LICENSE) for the full text. In short: use the apps anywhere, including at work and for commercial projects; share them unmodified, and send changes back as contributions. What you can't do is modify and redistribute them, sell them, or sell hosting or support for them.

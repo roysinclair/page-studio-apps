@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Page Sweep logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6a23a"/><stop offset="0.52" stop-color="#ee5a5a"/><stop offset="1" stop-color="#d42a74"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="36" fill="url(#g)"/>
+  <g transform="translate(26.88 26.88) scale(3.08)" fill="#fff">
+    <g transform="rotate(42 12 12)">
+      <rect x="10.8" y="1.2" width="2.4" height="10.4" rx="1.2"/>
+      <path d="M8 10.4h8l1.3 3.2H6.7z"/>
+      <path d="M6.4 14.6h11.2l1.1 7H5.3z" opacity=".62"/>
+    </g>
+    <circle cx="5" cy="5.2" r="1.35"/>
+    <circle cx="19.4" cy="19.4" r="1.1" opacity=".6"/>
+  </g>
+</svg>

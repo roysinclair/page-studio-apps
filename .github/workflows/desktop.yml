@@ -1,10 +1,10 @@
-# Builds the Page Aura and Page Orbit desktop apps for Windows, macOS (Apple silicon + Intel)
-# and Linux. Both apps share one Rust core (desktop/src-tauri); Page Orbit is built with
-# --config src-tauri/tauri.orbit.conf.json.
+# Builds the Page Aura, Page Orbit and Page Sweep desktop apps for Windows, macOS (Apple silicon + Intel)
+# and Linux. All three apps share one Rust core (desktop/src-tauri); Page Orbit is built with
+# --config src-tauri/tauri.orbit.conf.json and Page Sweep with --config src-tauri/tauri.sweep.conf.json.
 #
 # - Make a release: Actions -> "Desktop app" -> Run workflow, type a version such as v0.1.0,
 #   and run it. (Pushing a tag like v0.1.0 does the same.) This creates a GitHub
-#   Release with the standalone page-aura.html and page-orbit.html, the installers for every
+#   Release with the standalone page-aura.html, page-orbit.html and page-sweep.html, the installers for every
 #   system and SHA256 checksums, and publishes it once every build has succeeded.
 #   Release notes come from docs/releases/<tag>.md when that file exists.
 # - Leave the version empty for a test build: installers appear as artifacts on the run.
@@ -45,22 +45,22 @@ jobs:
         id: create
         run: |
           notes="docs/releases/${TAG}.md"
-          [ -f "$notes" ] || { echo "Page Aura & Page Orbit ${TAG}" > /tmp/notes.md; notes=/tmp/notes.md; }
+          [ -f "$notes" ] || { echo "Page Aura, Page Orbit & Page Sweep ${TAG}" > /tmp/notes.md; notes=/tmp/notes.md; }
           echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$' || { echo "Version must look like v0.1.0"; exit 1; }
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --draft --title "Page Aura & Page Orbit ${TAG}" --notes-file "$notes"
-          sha256sum page-aura.html page-orbit.html > SHA256SUMS-standalone.txt
-          gh release upload "$TAG" page-aura.html page-orbit.html SHA256SUMS-standalone.txt --clobber
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --draft --title "Page Aura, Page Orbit & Page Sweep ${TAG}" --notes-file "$notes"
+          sha256sum page-aura.html page-orbit.html page-sweep.html > SHA256SUMS-standalone.txt
+          gh release upload "$TAG" page-aura.html page-orbit.html page-sweep.html SHA256SUMS-standalone.txt --clobber
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "id=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --jq ".[] | select(.tag_name==\"${TAG}\") | .id" | head -1)" >> "$GITHUB_OUTPUT"
 
   build:
-    name: ${{ matrix.app == 'orbit' && 'Page Orbit' || 'Page Aura' }} · ${{ matrix.target.name }}
+    name: ${{ matrix.app == 'orbit' && 'Page Orbit' || matrix.app == 'sweep' && 'Page Sweep' || 'Page Aura' }} · ${{ matrix.target.name }}
     needs: release
     if: always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
-        app: [aura, orbit]
+        app: [aura, orbit, sweep]
         target:
           - name: macOS (universal)
             platform: macos-latest
@@ -109,13 +109,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional automatic updates for Page Aura (see docs/updates.md). Without these,
-          # builds simply have no updater. Page Orbit has no update feed yet.
+          # builds simply have no updater. Page Orbit and Page Sweep have no update feed yet.
           PAGE_AURA_UPDATER_PUBKEY: ${{ matrix.app == 'aura' && vars.PAGE_AURA_UPDATER_PUBKEY || '' }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ matrix.app == 'aura' && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ matrix.app == 'aura' && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
         with:
           projectPath: desktop
-          args: ${{ matrix.target.args }} ${{ matrix.app == 'orbit' && '--config src-tauri/tauri.orbit.conf.json' || (vars.PAGE_AURA_UPDATER_PUBKEY != '' && '--config src-tauri/tauri.updater.conf.json' || '') }}
+          args: ${{ matrix.target.args }} ${{ matrix.app == 'orbit' && '--config src-tauri/tauri.orbit.conf.json' || matrix.app == 'sweep' && '--config src-tauri/tauri.sweep.conf.json' || (vars.PAGE_AURA_UPDATER_PUBKEY != '' && '--config src-tauri/tauri.updater.conf.json' || '') }}
           releaseId: ${{ needs.release.outputs.id }}
           includeUpdaterJson: ${{ matrix.app == 'aura' }}
 
@@ -137,7 +137,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          f="SHA256SUMS-${{ matrix.app == 'orbit' && 'Orbit' || 'Aura' }}-${{ runner.os }}.txt"
+          f="SHA256SUMS-${{ matrix.app == 'orbit' && 'Orbit' || matrix.app == 'sweep' && 'Sweep' || 'Aura' }}-${{ runner.os }}.txt"
           cp desktop/src-tauri/target/SHA256SUMS.txt "$f"
           gh release upload "${{ needs.release.outputs.tag }}" "$f" --clobber
 

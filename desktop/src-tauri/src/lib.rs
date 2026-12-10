@@ -5,6 +5,7 @@ mod mcp;
 mod pagelink;
 mod secrets;
 mod store;
+mod sweep;
 mod sync;
 
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
@@ -58,11 +59,14 @@ pub fn run() {
             app.manage(mcp::LocalApps::load(&dir));
             app.manage(desktop::PendingUpdate::default());
             app.manage(pagelink::PageLink::default());
+            app.manage(sweep::SweepState::default());
             #[cfg(desktop)]
             {
                 use tauri_plugin_global_shortcut::GlobalShortcutExt;
-                if let Err(e) = app.global_shortcut().register(desktop::shortcut(app.handle())) {
-                    eprintln!("global shortcut unavailable ({e})");
+                if !desktop::is_sweep(app.handle()) {
+                    if let Err(e) = app.global_shortcut().register(desktop::shortcut(app.handle())) {
+                        eprintln!("global shortcut unavailable ({e})");
+                    }
                 }
             }
             Ok(())
@@ -106,6 +110,11 @@ pub fn run() {
             pagelink::page_link_status,
             pagelink::page_link_set,
             pagelink::page_link_send,
+            sweep::sweep_overview,
+            sweep::sweep_scan,
+            sweep::sweep_detail,
+            sweep::sweep_delete,
+            sweep::sweep_listing,
             new_window,
         ])
         .run(tauri::generate_context!())

@@ -2,7 +2,7 @@
   "name": "page-aura-desktop",
   "private": true,
   "version": "0.3.0",
-  "description": "Page Aura and Page Orbit desktop apps (Tauri 2) for Windows, macOS and Linux",
+  "description": "Page Aura, Page Orbit and Page Sweep desktop apps (Tauri 2) for Windows, macOS and Linux",
   "type": "module",
   "scripts": {
     "prepare-ui": "node scripts/prepare.mjs",
@@ -10,6 +10,8 @@
     "build": "tauri build",
     "dev:orbit": "tauri dev --config src-tauri/tauri.orbit.conf.json",
     "build:orbit": "tauri build --config src-tauri/tauri.orbit.conf.json",
+    "dev:sweep": "tauri dev --config src-tauri/tauri.sweep.conf.json",
+    "build:sweep": "tauri build --config src-tauri/tauri.sweep.conf.json",
     "tauri": "tauri"
   },
   "devDependencies": {
